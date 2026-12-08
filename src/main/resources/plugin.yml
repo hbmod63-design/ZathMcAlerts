@@ -1,0 +1,17 @@
+name: ZathMcAlerts
+version: '1.0'
+main: com.zathmc.alerts.ZathMcAlerts
+api-version: '1.21'
+
+commands:
+  report:
+    description: Report a player
+    usage: /report <player> [reason]
+  healstr:
+    description: Control natural regen speed
+    usage: /healstr <0-10>
+    permission: zathmc.healstr
+
+permissions:
+  zathmc.healstr:
+    default: op
