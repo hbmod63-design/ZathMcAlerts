@@ -1,0 +1,31 @@
+discord:
+  token: "PUT_NEW_TOKEN_HERE"
+  channel-id: "1579752428625207306"
+
+# Minutes between one alert and the next
+alert-interval-minutes: 6
+report-cooldown-seconds: 60
+
+# 0 = normal, higher = slower regeneration
+heal-level: 0
+
+alerts:
+  report:
+    - "&c&lReport"
+    - "&7To report a player, type &e/report <player>"
+  discord:
+    title: "&9&lDiscord"
+    text: "&7Join our Discord server "
+    button: "&9&n[Discord]"
+    hover: "&7Click to open the link"
+    link: "https://discord.gg/zmc"
+
+messages:
+  usage: "&cUsage: /report <player> [reason]"
+  not-found: "&cThat player is not online."
+  self: "&cYou cannot report yourself."
+  cooldown: "&cPlease wait before sending another report."
+  sent: "&aYour report has been sent."
+  failed: "&cCould not send the report. Please tell the staff."
+  heal-usage: "&cUsage: /healstr <0-10>"
+  heal-set: "&aHeal level set to &e%level%"
