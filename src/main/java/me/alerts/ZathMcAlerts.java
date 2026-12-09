@@ -7,11 +7,13 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
 
 public class ZathMcAlerts extends JavaPlugin {
 
     private boolean discordTurn = false;
     private HealStrCommand heal;
+    private BukkitTask alertTask;
 
     @Override
     public void onEnable() {
@@ -20,16 +22,29 @@ public class ZathMcAlerts extends JavaPlugin {
         heal = new HealStrCommand(this);
         getCommand("healstr").setExecutor(heal);
         getCommand("report").setExecutor(new ReportCommand(this));
+        getCommand("alertsreload").setExecutor(new ReloadCommand(this));
         getServer().getPluginManager().registerEvents(heal, this);
-        Bukkit.getOnlinePlayers().forEach(heal::apply);
 
-        long period = Math.max(1, getConfig().getLong("alert-interval-minutes", 6)) * 60 * 20;
-        Bukkit.getScheduler().runTaskTimer(this, this::sendNextAlert, period, period);
+        Bukkit.getOnlinePlayers().forEach(heal::apply);
+        startAlertTask();
     }
 
     @Override
     public void onDisable() {
+        if (alertTask != null) alertTask.cancel();
         if (heal != null) Bukkit.getOnlinePlayers().forEach(heal::reset);
+    }
+
+    public void reload() {
+        reloadConfig();
+        startAlertTask();
+        Bukkit.getOnlinePlayers().forEach(heal::apply);
+    }
+
+    private void startAlertTask() {
+        if (alertTask != null) alertTask.cancel();
+        long period = Math.max(1, getConfig().getLong("alert-interval-minutes", 6)) * 60 * 20;
+        alertTask = Bukkit.getScheduler().runTaskTimer(this, this::sendNextAlert, period, period);
     }
 
     public Component color(String text) {
