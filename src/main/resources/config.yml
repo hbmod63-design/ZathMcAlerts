@@ -21,6 +21,7 @@ alerts:
     link: "https://discord.gg/zmc"
 
 messages:
+  reload: "&aZathMcAlerts config reloaded."
   usage: "&cUsage: /report <player> [reason]"
   not-found: "&cThat player is not online."
   self: "&cYou cannot report yourself."
