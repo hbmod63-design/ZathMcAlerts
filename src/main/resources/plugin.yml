@@ -1,6 +1,6 @@
 name: ZathMcAlerts
 version: '1.0'
-main: com.zathmc.alerts.ZathMcAlerts
+main: me.alerts.ZathMcAlerts
 api-version: '1.21'
 
 commands:
@@ -8,10 +8,17 @@ commands:
     description: Report a player
     usage: /report <player> [reason]
   healstr:
-    description: Control natural regen speed
+    description: Control natural regeneration speed
     usage: /healstr <0-10>
     permission: zathmc.healstr
+  alertsreload:
+    description: Reload the ZathMcAlerts config
+    usage: /alertsreload
+    aliases: [zreload]
+    permission: zathmc.reload
 
 permissions:
   zathmc.healstr:
+    default: op
+  zathmc.reload:
     default: op
